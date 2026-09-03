@@ -13,7 +13,7 @@ FLAGS = tf.app.flags.FLAGS
 """Global Options
 """
 tf.app.flags.DEFINE_string('mode', 'train',
-   "run coder in tain or validation mode")
+   "run coder in train or validation mode")
 tf.app.flags.DEFINE_integer('max_to_keep', 200,
    "save checkpoint here")
 
@@ -61,9 +61,9 @@ tf.app.flags.DEFINE_boolean('restore', False,
 tf.app.flags.DEFINE_integer('num_gpus', 1,
    "How many GPUs to use.")
 tf.app.flags.DEFINE_string('optimizer','mom',
-   "optimation algorthm")
+   "optimization algorithm")
 tf.app.flags.DEFINE_float('opt_momentum', 0.9,
-   "moment during learing")
+   "momentum during learning")
 tf.app.flags.DEFINE_float('lr', 0.1,
    "Initial learning rate.")
 tf.app.flags.DEFINE_integer('lr_decay_step', 0,
@@ -71,7 +71,7 @@ tf.app.flags.DEFINE_integer('lr_decay_step', 0,
 tf.app.flags.DEFINE_float('lr_decay_factor', 0.1,
    "Learning rate decay factor.")
 tf.app.flags.DEFINE_float('weight_decay', 0.0001,
-   "Tainable Weight l2 loss factor.")
+   "Trainable Weight l2 loss factor.")
 tf.app.flags.DEFINE_integer('warmup', 0,
    "Steps when stop warmup, need when use distributed learning")
 tf.app.flags.DEFINE_float('lr_warmup', 0.1,
@@ -83,13 +83,13 @@ tf.app.flags.DEFINE_float('lr_warmup_decay_factor', 1.414,
 tf.app.flags.DEFINE_integer('max_iter', 1000000,
    "max iter number for stopping.-1 forever")
 tf.app.flags.DEFINE_integer('test_interval', 0,
-   "iterations interval for evluate model")
+   "iterations interval for evaluate model")
 tf.app.flags.DEFINE_integer('test_iter', 0,
-   "iterations for evluate model")
+   "iterations for evaluate model")
 tf.app.flags.DEFINE_integer('prof_interval', 10,
    "iterations for print training time cost")
 tf.app.flags.DEFINE_integer('log_interval', 0,
-  "iterations for print summery log")
+  "iterations for print summary log")
 tf.app.flags.DEFINE_string('log_dir', './out/log/',
    "Directory where to write event logs")
 tf.app.flags.DEFINE_string('model_dir', './out/checkpoint/',
@@ -103,20 +103,20 @@ tf.app.flags.DEFINE_integer('epoch_iter', 0,
 tf.app.flags.DEFINE_float('drop_rate', 0.5, 
    "DropOut rate")
 tf.app.flags.DEFINE_integer('random_seed', 1234,
-   "Random sedd for neigitive class selected")
+   "Random seed for negative class selected")
 tf.app.flags.DEFINE_string('pretrain_ckpt', '',
    'pretrain checkpoint file')
 tf.app.flags.DEFINE_boolean('FixBlock2', False,
-   'whether to fix the first two block, used for fintuning')
+   'whether to fix the first two block, used for finetuning')
 
 
 """eval options
 """
 tf.app.flags.DEFINE_integer('visiable_gpu', 0,
-   "wihch gpu can use")
+   "which gpu can use")
 tf.app.flags.DEFINE_string('piclist', '',
    "eval picture list")
 tf.app.flags.DEFINE_integer('interval', 32,
-   "eval chekpoint interval")
+   "eval checkpoint interval")
 tf.app.flags.DEFINE_integer('start', 0,
    "the start index of ckpts")

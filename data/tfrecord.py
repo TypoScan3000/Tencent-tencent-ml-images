@@ -80,7 +80,7 @@ def _process_image(filename, coder):
             assert image.shape[2] == 3
             return image_data, height, width
         except:
-            print('Cannot converted type %s' % imghdr.what(filename))
+            print('Cannot convert type %s' % imghdr.what(filename))
             return [], 0, 0
 
     image = coder.decode_jpeg(image_data)

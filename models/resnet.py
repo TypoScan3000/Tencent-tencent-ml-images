@@ -24,16 +24,16 @@ class ResNet(object):
       A wrapper For building model
     """
     self.is_training = is_training
-    self.filters =  [256, 512, 1024, 2048] # feature map size for each stages
-    self.strides =  [2,   2,   2,    2]    # conv strides for each stages's first block
-    if FLAGS.resnet_size == 50:            # resnet size paramters
+    self.filters =  [256, 512, 1024, 2048] # feature map size for each stage
+    self.strides =  [2,   2,   2,    2]    # conv strides for each stage's first block
+    if FLAGS.resnet_size == 50:            # resnet size parameters
       self.stages = [3,   4,   6,    3]
     elif FLAGS.resnet_size == 101:
       self.stages = [3,   4,   23,   3]
     elif FLAGS.resnet_size == 152:
       self.stages = [3,   8,   36,   3]
     else:
-      raise ValueError('resnet_size %d Not implement:' % FLAGS.resnet_size)
+      raise ValueError('resnet_size %d Not implemented:' % FLAGS.resnet_size)
     self.data_format = FLAGS.data_format
     self.num_classes = FLAGS.class_num
     self.images = images
@@ -87,7 +87,7 @@ class ResNet(object):
        out_channels : out feature map size of residual block
        strides : conv strides of block
        _type: short cut type, 'conv' or 'identity'
-       is_training :  A Boolean for whether the model is in training or inference mdoel
+       is_training :  A Boolean for whether the model is in training or inference model
     """
     # short cut
     orig_x = x
@@ -116,7 +116,7 @@ class ResNet(object):
      instead of tf.nn.batch_normalization and set fused=True
      Args:
        x: input tensor
-       is_training: Whether to return the output in training mode or in inference mode, use the argment
+       is_training: Whether to return the output in training mode or in inference mode, use the argument
                     in finetune
     """
     with tf.variable_scope(name):
@@ -144,7 +144,7 @@ class ResNet(object):
 
   def _pre_padding_conv(self, name, x, kernel_size, out_channels, strides, bias=False):
     """Convolution
-    As the way of padding in conv is depended on input size and kernel size, which is very different with caffe
+    As the way of padding in conv is dependent on input size and kernel size, which is very different from caffe
     So we will do pre-padding to Align the padding operation.
      Args:
        x : A 4-D tensor 
@@ -168,7 +168,7 @@ class ResNet(object):
 
   def _relu(self, x, leakiness=0.0):
     """
-    Relu. With optical leakiness support
+    Relu. With optional leakiness support
     Note: if leakiness set zero, we will use tf.nn.relu for concern about performance
      Args:
        x : A 4-D tensor

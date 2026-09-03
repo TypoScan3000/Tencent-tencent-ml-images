@@ -36,7 +36,7 @@ class Dataset(object):
 		Returns:
 			python list of all (sharded) data set files.
 		Raises:
-			ValueError: if there are not data_files in the data dir
+			ValueError: if there are no data_files in the data dir
 		"""
 		tf_record_pattern = os.path.join(self.data_dir, self.record_pattern)
 		data_files = tf.gfile.Glob(tf_record_pattern)

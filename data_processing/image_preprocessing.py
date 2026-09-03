@@ -8,7 +8,7 @@ Unless required by applicable law or agreed to in writing, software distributed 
 
 
 """Read and preprocess image data.
-  Image processing occurs on a single image at a time. Image are read and
+  Image processing occurs on a single image at a time. Images are read and
   preprocessed in parallel across multiple threads. The resulting images
   are concatenated together to form a single batch for training or evaluation.
 """
@@ -22,7 +22,7 @@ import tensorflow as tf
 def rotate_image(image, thread_id=0, scope=None):
   """Rotate image
   thread_id comes from {0, 1, 2, 3} uniformly, 
-  we will apply rotation on 1/4 images of the trainning set
+  we will apply rotation on 1/4 images of the training set
   Args:
     image: Tensor containing single image.
     thread_id: preprocessing thread ID.
@@ -42,8 +42,8 @@ def rotate_image(image, thread_id=0, scope=None):
 def distort_color(image, thread_id=0, scope=None):
   """Distort the color of the image.
   thread_id comes from {0, 1, 2, 3} uniformly, 
-  and we will apply color distortion when thresd_id = 0 or 1, 
-  thus, only 1/2 images of the trainning set will be distorted
+  and we will apply color distortion when thread_id = 0 or 1, 
+  thus, only 1/2 images of the training set will be distorted
   Args:
     image: Tensor containing single image.
     thread_id: preprocessing thread ID.
@@ -112,13 +112,13 @@ def distort_image(image, height, width, object_cover, area_cover, bbox, thread_i
     distorted_image = tf.image.resize_images(distorted_image, [height, width])
     distorted_image.set_shape([height, width, 3])
 
-    # Flip image, we just apply horizontal flip on 1/2 images of the trainning set
+    # Flip image, we just apply horizontal flip on 1/2 images of the training set
     distorted_image = tf.image.random_flip_left_right(distorted_image)
 
     # Rotate image
     distorted_image = rotate_image(distorted_image, thread_id)
 
-    # Distored image color
+    # Distorted image color
     distorted_image = distort_color(distorted_image, thread_id)
     return distorted_image
 
